@@ -294,7 +294,7 @@ var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInters
 /* hall album: photos drift at different speeds while scrolling */
 (function(){
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||window.innerWidth<1021)return;
-  var figs=[].slice.call(document.querySelectorAll(".hall figure")),speeds=[-0.06,0.08,0.12];
+  var figs=[].slice.call(document.querySelectorAll(".hall figure")),speeds=[-0.05,0.03,0.08];
   var ticking=false;
   function upd(){ticking=false;var vh=window.innerHeight;
     figs.forEach(function(f,i){var r=f.getBoundingClientRect();var c=(r.top+r.height/2-vh/2);

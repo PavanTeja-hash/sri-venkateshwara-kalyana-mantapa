@@ -549,3 +549,13 @@ body{font-size:16px}
 .hall{overflow-x:clip}
 .cur{overflow:hidden}html,body{overflow-x:clip}
 .hero::after{opacity:calc(var(--p) * .3)}
+
+/* v10: larger album prints */
+.hall__grid{gap:40px 32px}
+.hall__side--b{grid-column:2/12;margin-top:30px}
+.hall__side--b img{aspect-ratio:16/8.5}
+.hall__side{grid-column:8/13}
+@media (max-width:1020px){.hall__side--b{grid-column:1/-1}}
+.hall__grid figure.hall__side--b{grid-column:2/12}
+@media (max-width:1020px){.hall__grid figure.hall__side--b{grid-column:1/-1}}
+.hall__copy{padding-bottom:70px}
