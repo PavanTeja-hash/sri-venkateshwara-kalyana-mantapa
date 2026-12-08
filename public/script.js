@@ -1,3 +1,12 @@
+/* page loader: fade out once window is loaded */
+(function(){
+  var loader=document.getElementById("page-loader");
+  if(!loader)return;
+  function hide(){loader.classList.add("is-hidden");loader.addEventListener("transitionend",function(){loader.remove();},{once:true});}
+  if(document.readyState==="complete"){hide();}
+  else{window.addEventListener("load",function(){setTimeout(hide,200);});}
+})();
+
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -273,7 +282,7 @@ var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInters
 /* reviews: count up, stars, rotating quotes, glow follows pointer */
 (function(){
   var sec=document.querySelector(".words");if(!sec)return;
-  var quotes=sec.querySelectorAll(".quote"),i=0,timer=null,DUR=6000;
+  var quotes=sec.querySelectorAll(".quote"),i=0,timer=null,DUR=4000;
   function show(n){quotes[i].classList.remove("is-on");i=(n+quotes.length)%quotes.length;quotes[i].classList.add("is-on");
     var bar=sec.querySelector(".quotes__bar i");bar.style.animation="none";void bar.offsetWidth;bar.style.animation="";}
   function start(){stop();timer=setInterval(function(){show(i+1)},DUR);}
